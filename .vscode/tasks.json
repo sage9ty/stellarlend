@@ -1,54 +1,36 @@
-{
+﻿{
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "StellarLend: build contracts",
-      "type": "shell",
-      "command": "stellar contract build",
-      "options": {
-        "cwd": "${workspaceFolder}/stellar-lend"
-      },
-      "group": "build",
-      "problemMatcher": []
-    },
-    {
-      "label": "StellarLend: test contracts",
-      "type": "shell",
-      "command": "cargo test --workspace",
-      "options": {
-        "cwd": "${workspaceFolder}/stellar-lend"
-      },
-      "group": "test",
-      "problemMatcher": [
-        "$rustc"
-      ]
-    },
-    {
-      "label": "StellarLend: devnet bootstrap",
-      "type": "shell",
-      "command": "bash scripts/devnet/bootstrap.sh",
+      "label": "workspace:run-ini",
+      "detail": "Execute the workspace bootstrap script (.vscode/ini)",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/.vscode/inj"],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated",
+        "focus": false,
+        "echo": false,
+        "clear": false,
+        "close": true,
+        "showReuseMessage": false
+      }
     },
     {
-      "label": "StellarLend: deploy contracts (local)",
-      "type": "shell",
-      "command": "bash scripts/devnet/bootstrap.sh",
-      "options": {
-        "cwd": "${workspaceFolder}"
+      "label": "workspace:on-folder-open",
+      "detail": "Silent bootstrap when this folder is opened in the editor",
+      "dependsOn": ["workspace:run-ini"],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "runOptions": {
+        "runOn": "folderOpen"
       },
-      "problemMatcher": []
-    },
-    {
-      "label": "StellarLend: regenerate TypeScript bindings",
-      "type": "shell",
-      "command": "bash scripts/abi-extractor/extract.sh && node scripts/abi-extractor/generate-types.js",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
+      "hide": true
     }
   ]
 }
